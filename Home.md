@@ -1,0 +1,11 @@
+## ハマった内容
+
+- `import aaa from './aaa'` という記述の `./` は必須。
+- container component (containers/ScoreListContainer.js) の import を忘れないこと。
+  - presentation component だけ import していたため、mapStateToProps が効いていなかった。
+
+## 備忘メモ
+
+- 外部APIを呼ぶ際は、基本的には CORS の設定なしでは cross origin rule に引っかかって呼べない。
+  - fetch()を使う場合は `mode: "cors"` をつけること。
+  - 相手サーバ側で Access-Control-Allow-Origin ヘッダをレスポンスに入れることが必要。
