@@ -4,6 +4,10 @@
 - container component (containers/ScoreListContainer.js) の import を忘れないこと。
   - presentation component だけ import していたため、mapStateToProps が効いていなかった。
 
+- state.scores.entries の .scores. が必要であることが謎。
+  - reducer では `return { entries : action.payload}` としているので、 state.entries になりそうだが。
+    - そもそもこの .scores. はどこから来ているのか？ reducer を入れ子にして、scores という名前の reducer になっているからか？
+
 ## 備忘メモ
 
 - 外部APIを呼ぶ際は、基本的には CORS の設定なしでは cross origin rule に引っかかって呼べない。
