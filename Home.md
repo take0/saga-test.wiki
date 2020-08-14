@@ -7,6 +7,7 @@
 - state.scores.entries の .scores. が必要であることが謎。
   - reducer では `return { entries : action.payload}` としているので、 state.entries になりそうだが。
     - そもそもこの .scores. はどこから来ているのか？ reducer を入れ子にして、scores という名前の reducer になっているからか？
+      - `https://qiita.com/kazmaw/items/a2def8978127ffb11f92#5-1-container-component` の例の `post` も同じ事情に見える。
 
 ## 備忘メモ
 
