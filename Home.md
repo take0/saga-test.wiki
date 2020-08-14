@@ -15,3 +15,17 @@
 - 外部APIを呼ぶ際は、基本的には CORS の設定なしでは cross origin rule に引っかかって呼べない。
   - fetch()を使う場合は `mode: "cors"` をつけること。
   - 相手サーバ側で Access-Control-Allow-Origin ヘッダをレスポンスに入れることが必要。
+
+- 基本的な流れ
+  - ボタンを押す。
+  - ACTION (GET_SCORES_REQUEST) が発行される。
+  - saga が ACTION をキャッチし、API `call` する。
+  - saga が API call の response (json) を取得し、引数にその response を指定して `put` で ACTION (GET_SCORES_SUCCESS) を発行する。
+  - response の内容は、ACTION の構造体の要素として、ACTION (GET_SCORES_SUCCESS) を受け取る reducer に運ばれる。
+  - ACTION (GET_SCORES_SUCCESS) を reducer が受け取り、ACTION から response を取り出して、state に詰める。
+  - state が変化するので、ScoreList コンポーネントの render() が呼ばれる。
+  - その render() の中で、props 経由で state に詰められた response を取り出し、UIに反映する。
+
+## 今後の実行計画
+- UI上のテキストボックスに入力したパラメータを使って API を呼ぶ。
+- css などを使って、見た目をマシにする。
