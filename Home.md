@@ -18,8 +18,8 @@
 
 - 基本的な流れ
   - ボタンを押す。
-  - ACTION (GET_SCORES_REQUEST) が発行される。
-  - saga が ACTION をキャッチし、API `call` する。
+  - ACTION (GET_SCORES_REQUEST) が発行される。テキストボックスに入った値が ACTION の１パラメータとして運ばれる。
+  - saga が ACTION をキャッチし、API `call` する。ACTIONのパラメータに入ったテキストボックスの値が query parameter として使用される。
   - saga が API call の response (json) を取得し、引数にその response を指定して `put` で ACTION (GET_SCORES_SUCCESS) を発行する。
   - response の内容は、ACTION の構造体の要素として、ACTION (GET_SCORES_SUCCESS) を受け取る reducer に運ばれる。
   - ACTION (GET_SCORES_SUCCESS) を reducer が受け取り、ACTION から response を取り出して、state に詰める。
